@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@import "./theme.css";
+@import "./components.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-text font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  .dark-area :focus-visible {
+    outline-color: var(--color-accent);
+  }
+}

@@ -1,0 +1,163 @@
+/* Reusable Tailwind utilities (kept compatible with existing pages) */
+@utility wrap { @apply mx-auto w-full max-w-5xl px-6; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-[var(--radius-sm)] px-5 py-3 font-medium; }
+@utility btn-solid { @apply btn bg-[var(--btn-solid-bg)] text-[var(--btn-solid-text)]; }
+@utility btn-line { @apply btn border border-border; }
+
+/* Reusable design-system component classes */
+@layer components {
+  .site-container {
+    width: min(100% - 56px, var(--container-width));
+    margin-inline: auto;
+  }
+
+  .section {
+    padding-block: var(--section-spacing);
+  }
+
+  .font-ui {
+    font-family: var(--font-ui);
+  }
+
+  .section-label {
+    color: var(--home-role-text);
+    font-family: var(--font-ui);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 4vw, 3.2rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  .home-surface {
+    background: var(--home-bg);
+    color: var(--home-heading);
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  .home-surface .section-label {
+    color: var(--home-role-text);
+  }
+
+  .archive-scrim {
+    background:
+      linear-gradient(
+        to right,
+        rgba(11, 9, 7, 0.84) 0%,
+        rgba(11, 9, 7, 0.56) 36%,
+        rgba(11, 9, 7, 0.12) 64%,
+        rgba(11, 9, 7, 0.28) 100%
+      ),
+      linear-gradient(
+        to bottom,
+        rgba(11, 9, 7, 0.52) 0%,
+        transparent 22%,
+        transparent 74%,
+        rgba(11, 9, 7, 0.94) 100%
+      );
+  }
+
+  :root[data-theme="light"] .archive-scrim {
+    background:
+      linear-gradient(
+        to right,
+        rgba(244, 239, 230, 0.94) 0%,
+        rgba(244, 239, 230, 0.82) 38%,
+        rgba(244, 239, 230, 0.42) 66%,
+        rgba(244, 239, 230, 0.54) 100%
+      ),
+      linear-gradient(
+        to bottom,
+        rgba(244, 239, 230, 0.72) 0%,
+        transparent 22%,
+        transparent 76%,
+        rgba(244, 239, 230, 0.96) 100%
+      );
+  }
+
+  :root[data-theme="light"] .archive-bg-img {
+    opacity: 0.34;
+    filter: sepia(0.25) contrast(0.95) brightness(1.06);
+  }
+
+  .archive-bg-img {
+    opacity: 1;
+    transition: opacity 350ms ease, filter 350ms ease;
+  }
+
+  .about-portrait-glow {
+    background: radial-gradient(circle at 50% 45%, var(--home-glow-a), var(--home-glow-b) 45%, transparent 72%);
+  }
+
+  .about-portrait-mask {
+    -webkit-mask-image: linear-gradient(to right, black 62%, transparent 100%), linear-gradient(to bottom, black 78%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, black 62%, transparent 100%), linear-gradient(to bottom, black 78%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    background: var(--btn-solid-bg);
+    color: var(--btn-solid-text);
+    font-weight: 500;
+  }
+
+  .status-dot {
+    background-color: var(--home-status-dot);
+    box-shadow: var(--home-status-glow);
+  }
+
+  @media (max-width: 768px) {
+    .site-container {
+      width: min(100% - 32px, var(--container-width));
+    }
+  }
+}
+
+/* Animations */
+@keyframes pass-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.pass-in {
+  animation: pass-in 0.3s ease both;
+}
+
+@keyframes slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spark-twinkle {
+  animation: slow-spin 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pass-in,
+  .spark-twinkle {
+    animation: none;
+  }
+}

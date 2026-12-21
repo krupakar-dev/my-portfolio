@@ -1,0 +1,244 @@
+@theme {
+  /* Editorial Archive palette — single source of truth */
+  --color-primary: #ded3bf;
+  --color-primary-hover: #eee5d4;
+  --color-primary-text: #14110e;
+  --color-accent: #c4b59d;
+  --color-glow: #dfd4c0;
+
+  /* Backgrounds */
+  --color-bg: #f4efe6;
+  --color-bg-secondary: #fbf8f3;
+  --color-bg-dark: #0b0907;
+  --color-bg-elevated: #14110e;
+  --color-bg-card: #fbf8f3;
+
+  /* Text */
+  --color-text: #1d1914;
+  --color-text-secondary: #5c5347;
+  --color-text-light: #efe8da;
+  --color-text-muted: #9e9486;
+
+  /* Borders */
+  --color-border: #d8cfc0;
+  --color-border-dark: rgba(228, 218, 201, 0.16);
+
+  /* Status */
+  --color-success: #7ea37a;
+  --color-error: #b85c4e;
+
+  /* Typography — classic editorial serif + crisp UI sans */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "EB Garamond", "Cormorant Garamond", Georgia, serif;
+  --font-ui: "Inter", system-ui, sans-serif;
+}
+
+/* Legacy Tailwind aliases mapped to the tokens above so existing pages stay intact */
+@theme inline {
+  --color-ink: var(--color-bg-dark);
+  --color-muted: var(--color-text-secondary);
+  --color-paper: var(--color-bg);
+  --color-line: var(--color-border);
+  --color-violet: var(--color-accent);
+  --color-lilac: var(--color-primary);
+  --color-pass: var(--color-success);
+}
+
+:root {
+  /* Font alias for plain CSS */
+  --font-primary: var(--font-sans);
+
+  /* Dark Archive surface tokens (default matches reference) */
+  --home-bg: #0b0907;
+  --home-surface: rgba(228, 218, 201, 0.04);
+  --home-surface-hover: rgba(228, 218, 201, 0.08);
+  --home-border: rgba(228, 218, 201, 0.15);
+  --home-border-strong: rgba(228, 218, 201, 0.34);
+  --home-heading: #ede5d6;
+  --home-heading-soft: #d2c7b4;
+  --home-body: #a89f91;
+  --home-nav-bg: rgba(11, 9, 7, 0.72);
+  --home-role-text: #dfd4c0;
+  --home-role-bg: rgba(223, 212, 192, 0.08);
+  --home-role-border: rgba(223, 212, 192, 0.28);
+  --home-glow-a: rgba(214, 199, 173, 0.18);
+  --home-glow-b: rgba(150, 134, 112, 0.12);
+  --home-glow-c: rgba(214, 199, 173, 0.06);
+  --home-card-shadow: none;
+  --home-brace-a: #e8decb;
+  --home-brace-b: #b9aa92;
+  --home-status-dot: #dfd4c0;
+  --home-status-glow: 0 0 10px rgba(223, 212, 192, 0.65);
+
+  /* Hero CTA contrast */
+  --btn-solid-bg: #ded3bf;
+  --btn-solid-hover: #eee6d7;
+  --btn-solid-text: #14110e;
+
+  /* Font sizes */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.3125rem;
+  --text-2xl: 1.625rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.5rem;
+  --text-5xl: 3.25rem;
+  --text-6xl: 4.25rem;
+
+  /* Spacing & layout */
+  --section-spacing: 5.5rem;
+  --container-width: 1240px;
+
+  /* Radius */
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+
+  /* Shadows */
+  --shadow-card: 0 8px 30px rgba(20, 17, 14, 0.06);
+  --shadow-primary: 0 8px 28px rgba(0, 0, 0, 0.28);
+
+  /* Transitions */
+  --transition-base: 240ms ease;
+}
+
+:root[data-theme="light"] {
+  --home-bg: #f4efe6;
+  --home-surface: rgba(29, 25, 20, 0.03);
+  --home-surface-hover: rgba(29, 25, 20, 0.07);
+  --home-border: rgba(29, 25, 20, 0.14);
+  --home-border-strong: rgba(29, 25, 20, 0.34);
+  --home-heading: #191511;
+  --home-heading-soft: #3c342b;
+  --home-body: #584f44;
+  --home-nav-bg: rgba(244, 239, 230, 0.88);
+  --home-role-text: #4a3f32;
+  --home-role-bg: rgba(29, 25, 20, 0.05);
+  --home-role-border: rgba(29, 25, 20, 0.2);
+  --home-glow-a: rgba(120, 102, 78, 0.14);
+  --home-glow-b: rgba(168, 150, 124, 0.12);
+  --home-glow-c: rgba(120, 102, 78, 0.06);
+  --home-card-shadow: 0 1px 2px rgba(25, 21, 17, 0.04), 0 10px 26px rgba(25, 21, 17, 0.05);
+  --home-brace-a: #191511;
+  --home-brace-b: #746654;
+  --home-status-dot: #5c5042;
+  --home-status-glow: none;
+
+  --btn-solid-bg: #1c1813;
+  --btn-solid-hover: #312a22;
+  --btn-solid-text: #f4efe6;
+  --shadow-primary: 0 6px 18px rgba(25, 21, 17, 0.16);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-spacing: 4rem;
+  }
+}
+
+:root:root,
+:root:root .home-surface,
+:root:root .archive-hero {
+  --home-bg: #161412;
+  --home-nav-bg: rgba(22, 20, 18, 0.82);
+  --home-surface: rgba(214, 197, 174, 0.06);
+  --home-border: rgba(217, 200, 178, 0.16);
+  --home-border-strong: rgba(217, 200, 178, 0.38);
+  --home-heading: #e3d3bd;
+  --home-heading-soft: #d9c8b2;
+  --home-body: #bfb09b;
+  --home-role-text: #d8b477;
+  --btn-solid-bg: #d6c5ae;
+  --btn-solid-text: #1a1612;
+  --home-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --shadow-primary: 0 10px 30px rgba(216, 180, 119, 0.18);
+  --radius-sm: 2px;
+  --color-ink: var(--home-heading);
+  --color-text: var(--home-heading);
+  --color-text-secondary: var(--home-body);
+  --color-muted: var(--home-body);
+  --color-paper: var(--home-bg);
+  --color-line: var(--home-border);
+  --color-violet: var(--home-role-text);
+  --color-lilac: var(--home-role-text);
+  --font-display: "Cormorant Garamond Variable", Georgia, serif;
+  --font-sans: "EB Garamond Variable", Georgia, serif;
+  --font-ui: "EB Garamond Variable", Georgia, serif;
+  --font-mono: "EB Garamond Variable", Georgia, serif;
+}
+
+:root:root[data-theme="light"],
+:root:root[data-theme="light"] .home-surface {
+  --home-bg: #e9e0d1;
+  --home-nav-bg: rgba(233, 224, 209, 0.85);
+  --home-surface: rgba(255, 250, 240, 0.55);
+  --home-border: rgba(58, 46, 32, 0.16);
+  --home-border-strong: rgba(58, 46, 32, 0.38);
+  --home-heading: #231c14;
+  --home-heading-soft: #3a2e20;
+  --home-body: #55483a;
+  --home-role-text: #7d5a1e;
+  --btn-solid-bg: #2a2219;
+  --btn-solid-text: #f0e6d5;
+}
+
+body,
+.home-surface {
+  background-color: var(--home-bg);
+  color: var(--home-heading);
+  font-family: var(--font-sans);
+}
+
+body {
+  font-size: 1.0625rem;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 3 -1'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.wrap .bg-white {
+  background-color: var(--home-surface);
+}
+
+.btn-solid {
+  background-color: var(--btn-solid-bg);
+  color: var(--btn-solid-text);
+  border-radius: var(--radius-sm);
+}
+
+.btn-line {
+  border-color: var(--home-border-strong);
+  border-radius: var(--radius-sm);
+}
+
+[role="img"].bg-violet {
+  color: var(--home-bg);
+}
+
+@media (min-width: 64rem) {
+  .archive-stage::after {
+    display: none;
+  }
+
+  body:has(.archive-hero)::after {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .archive-stage {
+    -webkit-mask-image: linear-gradient(transparent, #000 18%);
+    mask-image: linear-gradient(transparent, #000 18%);
+  }
+}
