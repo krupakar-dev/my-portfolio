@@ -131,7 +131,7 @@ export default function Compass() {
   const release = () => { pointer.current = null; held.current = false; };
 
   return (
-    <figure className="relative z-20 mx-auto mb-5 w-[min(84vw,410px)] lg:absolute lg:right-[4%] lg:top-1/2 lg:mb-0 lg:w-[min(34vw,420px)] lg:-translate-y-1/2 xl:right-[9%] xl:w-[min(39vw,480px)]">
+    <figure className="relative z-20 mx-auto mb-5 w-[min(84vw,410px)] lg:absolute lg:right-[4%] lg:top-1/2 lg:mb-0 lg:w-[min(34vw,420px)] lg:-translate-y-1/2 xl:right-[12%] xl:w-[min(39vw,480px)]">
     <div className="sc" ref={root} onPointerMove={move} onPointerLeave={release} onPointerCancel={release}>
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <div className="sc-shadow" />

@@ -7,7 +7,7 @@ import Compass from "./Compass";
 export default function Hero() {
   return (
     <section className="archive-hero overflow-hidden bg-[var(--home-bg)]">
-      <div className="relative">
+      <div className="relative flex min-h-[calc(100svh-74px)] flex-col justify-center">
         <Container className="relative z-10 py-14 md:py-20">
           <div className="max-w-xl">
             <p className="font-ui text-sm text-[var(--home-body)]">
