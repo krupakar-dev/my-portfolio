@@ -17,10 +17,10 @@
 
   @keyframes compass-needle-sweep {
     from {
-      transform: rotate(-52deg);
+      transform: rotate(-52deg) scale(0.9);
     }
     to {
-      transform: rotate(-28deg);
+      transform: rotate(-28deg) scale(0.9);
     }
   }
 
