@@ -6,6 +6,6 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
-    allowedHosts: ['sb-2ni2shy8v92e.vercel.run'],
+    allowedHosts: ['sb-vt3i35q0p8rk.vercel.run'],
   },
 })
