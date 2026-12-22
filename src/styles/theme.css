@@ -29,7 +29,7 @@
 
   /* Typography — classic editorial serif + crisp UI sans */
   --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "EB Garamond", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
   --font-ui: "Inter", system-ui, sans-serif;
 }
 
@@ -101,8 +101,6 @@
   --shadow-card: 0 8px 30px rgba(20, 17, 14, 0.06);
   --shadow-primary: 0 8px 28px rgba(0, 0, 0, 0.28);
 
-  /* Transitions */
-  --transition-base: 240ms ease;
 }
 
 :root[data-theme="light"] {
@@ -165,9 +163,9 @@
   --color-violet: var(--home-role-text);
   --color-lilac: var(--home-role-text);
   --font-display: "Cormorant Garamond Variable", Georgia, serif;
-  --font-sans: "EB Garamond Variable", Georgia, serif;
-  --font-ui: "EB Garamond Variable", Georgia, serif;
-  --font-mono: "EB Garamond Variable", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-ui: "Inter", system-ui, sans-serif;
+  --font-mono: "Inter", system-ui, sans-serif;
 }
 
 :root:root[data-theme="light"],
@@ -224,21 +222,4 @@ body::after {
 
 [role="img"].bg-violet {
   color: var(--home-bg);
-}
-
-@media (min-width: 64rem) {
-  .archive-stage::after {
-    display: none;
-  }
-
-  body:has(.archive-hero)::after {
-    opacity: 0;
-  }
-}
-
-@media (max-width: 63.99rem) {
-  .archive-stage {
-    -webkit-mask-image: linear-gradient(transparent, #000 18%);
-    mask-image: linear-gradient(transparent, #000 18%);
-  }
 }

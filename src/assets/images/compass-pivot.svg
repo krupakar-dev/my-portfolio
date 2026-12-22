@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 620" fill="none">
+  <defs>
+    <radialGradient id="pivot" cx="0" cy="0" r="1" gradientTransform="matrix(0 22 -22 0 263 303)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffe8a0"/>
+      <stop offset=".35" stop-color="#c29645"/>
+      <stop offset=".72" stop-color="#513717"/>
+      <stop offset="1" stop-color="#d5b568"/>
+    </radialGradient>
+  </defs>
+  <circle cx="270" cy="312" r="18" fill="#100c08" fill-opacity=".7"/>
+  <circle cx="270" cy="312" r="14" fill="url(#pivot)" stroke="#f4dc9e" stroke-width="2"/>
+  <circle cx="270" cy="312" r="7" fill="#71501f" stroke="#382611" stroke-width="1.5"/>
+  <circle cx="266" cy="308" r="2.5" fill="#fff0be" fill-opacity=".9"/>
+</svg>

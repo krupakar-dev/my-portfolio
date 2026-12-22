@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 620" fill="none">
+  <defs>
+    <linearGradient id="brass" x1="87" y1="114" x2="426" y2="487" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f0d48a"/>
+      <stop offset=".18" stop-color="#9b7133"/>
+      <stop offset=".34" stop-color="#dfbb6d"/>
+      <stop offset=".52" stop-color="#66471f"/>
+      <stop offset=".72" stop-color="#c59b4e"/>
+      <stop offset=".88" stop-color="#755222"/>
+      <stop offset="1" stop-color="#e0bf76"/>
+    </linearGradient>
+    <linearGradient id="bezel" x1="151" y1="114" x2="389" y2="511" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f1d68f"/>
+      <stop offset=".2" stop-color="#765222"/>
+      <stop offset=".46" stop-color="#d2ad63"/>
+      <stop offset=".7" stop-color="#563c1d"/>
+      <stop offset="1" stop-color="#c69d52"/>
+    </linearGradient>
+    <radialGradient id="dial" cx="0" cy="0" r="1" gradientTransform="matrix(0 164 -164 0 270 312)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#55432e"/>
+      <stop offset=".68" stop-color="#33271c"/>
+      <stop offset="1" stop-color="#1b1510"/>
+    </radialGradient>
+    <filter id="shadow" x="30" y="71" width="495" height="526" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <g id="bezel-engraving" fill="none" stroke="#f1d58c" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M225 137c9-4 12-14 5-19-7-5-15 2-11 8 3 4 9 2 7-2m4 10c6-11 14-16 21-12 6 3 5 10 0 11-4 1-7-3-4-6m7-5 16 15 16-15m7 5c3 3 0 7-4 6-5-1-6-8 0-11 7-4 15 1 21 12m4-10c-2 4 4 6 7 2 4-6-4-13-11-8-7 5-4 15 5 19"/>
+      <path d="m244 135 7-10 7 13m26-3 7-10 7 13" stroke-width="1.2"/>
+      <path d="m270 117 8 9-8 9-8-9 8-9Z" stroke-width="1.4"/>
+      <path d="M228 143c8-2 13-1 18 2m56-2c-8-2-13-1-18 2" stroke-width=".8"/>
+    </g>
+    <g id="bezel-star" fill="url(#brass)" stroke="#f2d995" stroke-width="1">
+      <path d="m270 94 5 10 11 2-8 7 2 11-10-5-10 5 2-11-8-7 11-2 5-10Z"/>
+      <circle cx="270" cy="106" r="2" fill="#392714" stroke="none"/>
+    </g>
+    <g id="dial-laurel" fill="url(#brass)" fill-opacity=".72" stroke="#efd38a" stroke-opacity=".82" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M270 161c-8-8-22-9-26-20 8-7 20-4 26 6 6-10 18-13 26-6-4 11-18 12-26 20Z"/>
+      <path d="M270 162v-23m-6 15c-5-5-10-8-17-9m29 9c5-5 10-8 17-9" fill="none"/>
+      <path d="M251 152c-6-1-10-4-12-9m50 9c6-1 10-4 12-9" fill="none"/>
+    </g>
+  </defs>
+
+  <path d="m270 78 158 72 72 162-72 162-158 72-158-72-72-162 72-162 158-72Z" fill="#000" opacity=".42" filter="url(#shadow)"/>
+
+  <g stroke="#493218" stroke-linecap="round">
+    <path d="m391 145 38-42" stroke-width="31"/>
+    <path d="m391 145 38-42" stroke="url(#brass)" stroke-width="23"/>
+    <path d="m395 140 32-37" stroke="#f0d48a" stroke-opacity=".55" stroke-width="3"/>
+  </g>
+  <circle cx="428" cy="105" r="52" fill="#21180f" stroke="#4d3518" stroke-width="10"/>
+  <circle cx="428" cy="105" r="46" stroke="url(#brass)" stroke-width="8"/>
+  <circle cx="428" cy="105" r="36" stroke="#f0d48a" stroke-opacity=".72" stroke-width="2"/>
+  <circle cx="428" cy="105" r="30" stroke="#392714" stroke-width="3"/>
+  <path d="M398 93c6-18 25-31 45-30" stroke="#ffe8aa" stroke-linecap="round" stroke-opacity=".62" stroke-width="3"/>
+
+  <path d="m270 78 158 72 72 162-72 162-158 72-158-72-72-162 72-162 158-72Z" fill="#17120c" stroke="#3b2916" stroke-width="8"/>
+  <path d="m270 91 148 67 67 154-67 154-148 67-148-67-67-154 67-154 148-67Z" fill="url(#brass)" stroke="#d7b56e" stroke-width="2.5"/>
+  <path d="m270 106 133 60 60 146-60 146-133 60-133-60-60-146 60-146 133-60Z" fill="#342719" stroke="#4a351c" stroke-width="5"/>
+  <path d="m270 118 121 55 55 139-55 139-121 55-121-55-55-139 55-139 121-55Z" fill="url(#bezel)" stroke="#e0bf76" stroke-opacity=".72" stroke-width="1.5"/>
+
+  <g fill="none" stroke="#f2d995" stroke-linecap="round">
+    <path d="m270 98 144 65 65 149-65 149-144 65-144-65-65-149 65-149 144-65Z" stroke-opacity=".5" stroke-width="1"/>
+    <path d="m270 111 130 59 59 142-59 142-130 59-130-59-59-142 59-142 130-59Z" stroke-opacity=".24" stroke-width="1"/>
+    <path d="m270 127 111 50 50 135-50 135-111 50-111-50-50-135 50-135 111-50Z" stroke-opacity=".4" stroke-width="1"/>
+  </g>
+
+  <g opacity=".9">
+    <use href="#bezel-engraving"/>
+    <use href="#bezel-engraving" transform="rotate(45 270 312)"/>
+    <use href="#bezel-engraving" transform="rotate(90 270 312)"/>
+    <use href="#bezel-engraving" transform="rotate(135 270 312)"/>
+    <use href="#bezel-engraving" transform="rotate(180 270 312)"/>
+    <use href="#bezel-engraving" transform="rotate(225 270 312)"/>
+    <use href="#bezel-engraving" transform="rotate(270 270 312)"/>
+    <use href="#bezel-engraving" transform="rotate(315 270 312)"/>
+  </g>
+  <g>
+    <use href="#bezel-star"/>
+    <use href="#bezel-star" transform="rotate(45 270 312)"/>
+    <use href="#bezel-star" transform="rotate(90 270 312)"/>
+    <use href="#bezel-star" transform="rotate(135 270 312)"/>
+    <use href="#bezel-star" transform="rotate(180 270 312)"/>
+    <use href="#bezel-star" transform="rotate(225 270 312)"/>
+    <use href="#bezel-star" transform="rotate(270 270 312)"/>
+    <use href="#bezel-star" transform="rotate(315 270 312)"/>
+  </g>
+
+  <circle cx="270" cy="312" r="160" fill="url(#dial)" stroke="#4d381e" stroke-width="7"/>
+  <circle cx="270" cy="312" r="151" stroke="#c49b50" stroke-opacity=".82" stroke-width="1.5"/>
+  <circle cx="270" cy="312" r="143" stroke="#ebcc82" stroke-opacity=".42" stroke-width="1"/>
+  <circle cx="270" cy="312" r="136" stroke="#e0c47e" stroke-opacity=".62" stroke-width="1" stroke-dasharray="1 7"/>
+  <circle cx="270" cy="312" r="127" stroke="#e0c47e" stroke-opacity=".38" stroke-width="1" stroke-dasharray="3 9"/>
+  <g opacity=".82">
+    <use href="#dial-laurel"/>
+    <use href="#dial-laurel" transform="rotate(15 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(30 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(45 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(60 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(75 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(90 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(105 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(120 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(135 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(150 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(165 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(180 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(195 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(210 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(225 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(240 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(255 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(270 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(285 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(300 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(315 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(330 270 312)"/>
+    <use href="#dial-laurel" transform="rotate(345 270 312)"/>
+  </g>
+  <circle cx="270" cy="312" r="79" stroke="#e0c47e" stroke-opacity=".26" stroke-width="1"/>
+  <circle cx="270" cy="312" r="70" stroke="#e0c47e" stroke-opacity=".2" stroke-width="1" stroke-dasharray="2 6"/>
+
+  <path d="m270 229 11 66 40-47-28 57 64 7-64 7 28 57-40-47-11 66-11-66-40 47 28-57-64-7 64-7-28-57 40 47 11-66Z" fill="#c69d52" fill-opacity=".38" stroke="#e2c47d" stroke-opacity=".82" stroke-width="1.5"/>
+  <g stroke="#e2c47d" stroke-linecap="round">
+    <path d="M270 231v162M189 312h162m-139-57 115 114m0-114L212 369" stroke-opacity=".52" stroke-width="1"/>
+    <path d="M270 244v136m-68-68h136m-116-48 96 96m0-96-96 96" stroke-opacity=".34" stroke-width="1.5"/>
+    <path d="M270 166v20M270 438v20M124 312h20M396 312h20" stroke-opacity=".88" stroke-width="2"/>
+  </g>
+
+  <g fill="#e1c27a" font-family="Georgia,serif" text-anchor="middle">
+    <text x="270" y="216" font-size="17" font-weight="700">N</text>
+    <text x="270" y="421" font-size="17" font-weight="700">S</text>
+    <text x="382" y="317" font-size="11">E</text>
+    <text x="158" y="317" font-size="11">W</text>
+  </g>
+
+  <g fill="none" stroke="#f2d995" stroke-linecap="round">
+    <path d="m270 115 4 11m-4-11-4 11m151 73-10 5m10-5-8-8m59 127-11 4m11-4-11-4m-40 123-5-10m5 10 8-8m-153 69-4-11m4 11 4-11m-151-73 10-5m-10 5 8 8m-59-127 11-4m-11 4 11 4m40-123 5 10m-5-10-8 8" stroke-width="1.4"/>
+  </g>
+</svg>

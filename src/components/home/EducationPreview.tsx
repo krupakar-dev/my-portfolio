@@ -1,4 +1,5 @@
 import { education } from "../../data";
+import Button from "../ui/Button";
 import Container from "../ui/Container";
 
 export default function EducationPreview() {
@@ -6,26 +7,23 @@ export default function EducationPreview() {
     <section id="education" className="section border-t border-[var(--home-border)]">
       <Container>
         <div className="grid items-start gap-10 lg:grid-cols-[240px_1fr] lg:gap-16">
-          <p className="section-label pt-1">Education</p>
-
-          <div className="divide-y divide-[var(--home-border)]">
-            {education.map((item) => (
-              <article key={item.degree} className="py-1 first:pt-0 last:pb-0">
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-                  <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[var(--home-heading)] md:text-3xl">
-                    {item.degree}
-                  </h2>
-                  <p className="shrink-0 text-sm font-medium text-[var(--home-body)]">
-                    {item.year}
-                  </p>
-                </div>
-                <p className="mt-2 text-lg text-[var(--home-body)]">{item.college}</p>
-                <p className="mt-2 text-sm font-semibold text-[var(--home-role-text)]">
-                  GPA: {item.cgpa}
-                </p>
-              </article>
-            ))}
+          <div>
+            <p className="section-label pt-1">Education</p>
+            <Button to="/education" variant="surface" className="mt-6 px-4 py-2 text-sm">
+              Education details
+            </Button>
           </div>
+
+          {education.map((item) => (
+            <article key={item.degree}>
+              <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[var(--home-heading)] md:text-3xl">
+                B.Tech in Computer Science and Engineering
+              </h2>
+              <p className="mt-3 text-base leading-7 text-[var(--home-body)]">
+                {item.college} · {item.year} · GPA {item.cgpa}
+              </p>
+            </article>
+          ))}
         </div>
       </Container>
     </section>

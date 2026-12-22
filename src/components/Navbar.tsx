@@ -11,6 +11,7 @@ const navItems = [
   { path: "/skills", label: "Skills" },
   { path: "/experience", label: "Experience" },
   { path: "/projects", label: "Projects" },
+  { path: "/certifications", label: "Certifications" },
 ];
 
 type ThemeMode = "dark" | "light";
@@ -41,7 +42,7 @@ export default function Navbar() {
           to={path}
           onClick={() => setOpenPath(null)}
           className={({ isActive }) =>
-            `block font-display text-[17px] tracking-[0.02em] ${
+            `block font-ui text-base font-normal ${
               mobile ? "py-2.5" : "py-1"
             } ${
               isActive
@@ -116,7 +117,7 @@ export default function Navbar() {
 
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--home-border-strong)] bg-[var(--home-surface)] px-5 py-2 font-display text-[16px] font-medium tracking-[0.02em] text-[var(--home-heading)]"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--home-border-strong)] bg-[var(--home-surface)] px-5 py-2 font-ui text-sm font-medium text-[var(--home-heading)]"
           >
             <span>Let&apos;s Talk</span>
             <SparkIcon className="size-2.5 text-[var(--home-role-text)]" />
@@ -152,7 +153,7 @@ export default function Navbar() {
             <Link
               to="/contact"
               onClick={() => setOpenPath(null)}
-              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[var(--home-border-strong)] bg-[var(--home-surface)] px-5 py-2.5 font-display text-lg font-medium text-[var(--home-heading)]"
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[var(--home-border-strong)] bg-[var(--home-surface)] px-5 py-2.5 font-ui text-base font-medium text-[var(--home-heading)]"
             >
               <span>Let&apos;s Talk</span>
               <SparkIcon className="size-2.5 text-[var(--home-role-text)]" />

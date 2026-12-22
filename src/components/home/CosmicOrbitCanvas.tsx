@@ -60,13 +60,13 @@ interface ArchivePlanet {
 }
 
 const ARCHIVE_PLANETS: ArchivePlanet[] = [
-  { sprite: 0, rx: 243, ry: 113, startAngle: -0.5, speed: 0.035, radius: 53, spin: 0.012 },
-  { sprite: 1, rx: 479, ry: 124, startAngle: -0.1, speed: -0.025, radius: 33, spin: -0.01 },
-  { sprite: 2, rx: 342, ry: 139, startAngle: 2.34, speed: 0.045, radius: 40, spin: 0.014, ringed: true },
-  { sprite: 3, rx: 352, ry: 182, startAngle: 0.6, speed: 0.04, radius: 27, spin: -0.016 },
-  { sprite: 4, rx: 522, ry: 175, startAngle: -0.7, speed: -0.052, radius: 12, spin: 0.018 },
-  { sprite: 5, rx: 286, ry: 141, startAngle: -2.4, speed: 0.058, radius: 13, spin: -0.02 },
-  { sprite: 6, rx: 273, ry: 114, startAngle: 3.1, speed: -0.05, radius: 20, spin: 0.016 },
+  { sprite: 0, rx: 243, ry: 113, startAngle: -0.5, speed: 0.018, radius: 53, spin: 0.006 },
+  { sprite: 1, rx: 479, ry: 124, startAngle: -0.1, speed: -0.013, radius: 33, spin: -0.005 },
+  { sprite: 2, rx: 342, ry: 139, startAngle: 2.34, speed: 0.022, radius: 40, spin: 0.007, ringed: true },
+  { sprite: 3, rx: 352, ry: 182, startAngle: 0.6, speed: 0.020, radius: 27, spin: -0.008 },
+  { sprite: 4, rx: 522, ry: 175, startAngle: -0.7, speed: -0.026, radius: 12, spin: 0.009 },
+  { sprite: 5, rx: 286, ry: 141, startAngle: -2.4, speed: 0.029, radius: 13, spin: -0.010 },
+  { sprite: 6, rx: 273, ry: 114, startAngle: 3.1, speed: -0.025, radius: 20, spin: 0.008 },
 ];
 
 function createSeededRandom(seedInit: number) {
@@ -201,7 +201,6 @@ export default function CosmicOrbitCanvas() {
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let isLight = document.documentElement.dataset.theme === "light";
     const planetImages = [
       earthUrl,
@@ -307,12 +306,6 @@ export default function CosmicOrbitCanvas() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    resize();
-    window.addEventListener("resize", resize);
-
-    let rafId = 0;
-    const start = performance.now();
-
     const drawRingHalf = (
       cx: number,
       cy: number,
@@ -336,8 +329,8 @@ export default function CosmicOrbitCanvas() {
       ctx.restore();
     };
 
-    const drawFrame = (now: number) => {
-      const elapsed = reduceMotion ? 0 : (now - start) * 0.001;
+    const drawFrame = () => {
+      const elapsed = 0;
 
       ctx.clearRect(0, 0, width, height);
 
@@ -365,8 +358,10 @@ export default function CosmicOrbitCanvas() {
           dpr * artOffsetX,
           dpr * artOffsetY,
         );
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
 
-        const planets = ARCHIVE_PLANETS.map((planet) => {
+          const planets = ARCHIVE_PLANETS.map((planet) => {
           const angle = planet.startAngle + elapsed * planet.speed;
           const localX = Math.cos(angle) * planet.rx;
           const localY = Math.sin(angle) * planet.ry;
@@ -376,7 +371,56 @@ export default function CosmicOrbitCanvas() {
             x: centerX + localX * cosTilt - localY * sinTilt,
             y: centerY + localX * sinTilt + localY * cosTilt,
           };
-        }).sort((a, b) => a.depth - b.depth);
+          });
+
+          // Resolve intersections in a few fixed iterations. This keeps independently
+          // orbiting planets separated even when their paths cross.
+          for (let pass = 0; pass < 12; pass++) {
+            let resolved = false;
+            for (let i = 0; i < planets.length; i++) {
+              for (let j = i + 1; j < planets.length; j++) {
+                const a = planets[i];
+                const b = planets[j];
+                let dx = b.x - a.x;
+                let dy = b.y - a.y;
+                let distance = Math.hypot(dx, dy);
+                const minimum = a.radius + b.radius + 16;
+                if (distance >= minimum) continue;
+
+                if (distance < 0.001) {
+                  dx = 1;
+                  dy = 0;
+                  distance = 1;
+                }
+
+                const overlap = (minimum - distance) * 0.5;
+                const nx = dx / distance;
+                const ny = dy / distance;
+                a.x -= nx * overlap;
+                a.y -= ny * overlap;
+                b.x += nx * overlap;
+                b.y += ny * overlap;
+                resolved = true;
+              }
+            }
+            if (!resolved) break;
+          }
+
+          for (const ring of rings) {
+            ctx.save();
+            ctx.translate(centerX, centerY);
+            ctx.rotate(tilt);
+            ctx.strokeStyle = isLight
+              ? "rgba(60, 48, 36, 0.24)"
+              : "rgba(229, 217, 196, 0.24)";
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, ring.rx, ring.ry, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          planets.sort((a, b) => a.depth - b.depth);
 
         const drawSaturnRings = (x: number, y: number, radius: number, front: boolean) => {
           ctx.save();
@@ -474,9 +518,7 @@ export default function CosmicOrbitCanvas() {
       for (const s of stars) {
         const sx = (((s.x0 + elapsed * s.vx) % 1) + 1) % 1 * width;
         const sy = (((s.y0 + elapsed * s.vy) % 0.88) + 0.88) % 0.88 * height;
-        const twinkle = reduceMotion
-          ? 0.85
-          : 0.5 + 0.5 * Math.sin(elapsed * s.speed + s.phase);
+        const twinkle = 0.85;
         ctx.fillStyle = `rgba(${starRgb}, ${s.alpha * twinkle * (isLight ? 0.4 : 1)})`;
         ctx.beginPath();
         ctx.arc(sx, sy, s.size, 0, Math.PI * 2);
@@ -594,11 +636,9 @@ export default function CosmicOrbitCanvas() {
         .forEach(drawMoon);
     };
 
-    const loop = (now: number) => {
-      drawFrame(now);
-      if (!reduceMotion) {
-        rafId = window.requestAnimationFrame(loop);
-      }
+    const redraw = () => {
+      resize();
+      drawFrame();
     };
 
     const observer = new MutationObserver(() => {
@@ -606,9 +646,7 @@ export default function CosmicOrbitCanvas() {
       if (nextLight !== isLight) {
         isLight = nextLight;
         rebuildSprites();
-        if (reduceMotion) {
-          drawFrame(performance.now());
-        }
+        redraw();
       }
     });
     observer.observe(document.documentElement, {
@@ -616,18 +654,14 @@ export default function CosmicOrbitCanvas() {
       attributeFilter: ["data-theme"],
     });
 
-    if (reduceMotion) {
-      planetImages.forEach((image) => {
-        image.onload = () => drawFrame(performance.now());
-      });
-    }
-
-    rafId = window.requestAnimationFrame(loop);
+    planetImages.forEach((image) => image.addEventListener("load", redraw));
+    window.addEventListener("resize", redraw);
+    redraw();
 
     return () => {
       observer.disconnect();
-      window.cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", resize);
+      planetImages.forEach((image) => image.removeEventListener("load", redraw));
+      window.removeEventListener("resize", redraw);
     };
   }, []);
 
@@ -635,7 +669,7 @@ export default function CosmicOrbitCanvas() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full will-change-transform"
+      className="pointer-events-none absolute inset-0 h-full w-full"
     />
   );
 }

@@ -15,6 +15,27 @@
     padding-block: var(--section-spacing);
   }
 
+  @keyframes compass-needle-sweep {
+    from {
+      transform: rotate(-52deg);
+    }
+    to {
+      transform: rotate(-28deg);
+    }
+  }
+
+  .compass-needle {
+    transform-origin: 48.2% 50.3%;
+    animation: compass-needle-sweep 6s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 1px rgba(255, 222, 150, 0.55));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .compass-needle {
+      animation: none;
+    }
+  }
+
   .font-ui {
     font-family: var(--font-ui);
   }
@@ -46,7 +67,6 @@
   .home-surface {
     background: var(--home-bg);
     color: var(--home-heading);
-    transition: background-color 300ms ease, color 300ms ease;
   }
 
   .home-surface .section-label {
@@ -96,7 +116,6 @@
 
   .archive-bg-img {
     opacity: 1;
-    transition: opacity 350ms ease, filter 350ms ease;
   }
 
   .about-portrait-glow {
@@ -131,33 +150,5 @@
     .site-container {
       width: min(100% - 32px, var(--container-width));
     }
-  }
-}
-
-/* Animations */
-@keyframes pass-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-}
-
-.pass-in {
-  animation: pass-in 0.3s ease both;
-}
-
-@keyframes slow-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.spark-twinkle {
-  animation: slow-spin 18s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pass-in,
-  .spark-twinkle {
-    animation: none;
   }
 }

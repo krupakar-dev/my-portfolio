@@ -29,6 +29,7 @@ export const pages = [
   { path: "/skills", label: "Skills" },
   { path: "/experience", label: "Experience" },
   { path: "/projects", label: "Projects" },
+  { path: "/certifications", label: "Certifications" },
   { path: "/contact", label: "Contact" },
 ];
 

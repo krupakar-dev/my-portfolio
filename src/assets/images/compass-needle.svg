@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 620" fill="none">
+  <defs>
+    <linearGradient id="north" x1="247" y1="163" x2="286" y2="312" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff0b0"/>
+      <stop offset=".38" stop-color="#d9b25c"/>
+      <stop offset=".7" stop-color="#8f6428"/>
+      <stop offset="1" stop-color="#f1d990"/>
+    </linearGradient>
+    <linearGradient id="south" x1="247" y1="312" x2="288" y2="461" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e7c779"/>
+      <stop offset=".45" stop-color="#745024"/>
+      <stop offset="1" stop-color="#d0a958"/>
+    </linearGradient>
+    <filter id="needle-shadow" x="199" y="150" width="143" height="334" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+  <path d="m270 151 38 143 21 18-21 18-38 143-38-143-21-18 21-18 38-143Z" fill="#080705" opacity=".48" filter="url(#needle-shadow)"/>
+  <path d="m270 159 32 137 17 16-17 16-32 137-32-137-17-16 17-16 32-137Z" fill="#271c10" stroke="#f0d38a" stroke-width="2"/>
+  <path d="m270 162 29 136-29 15-29-15 29-136Z" fill="url(#north)" stroke="#ffedb0" stroke-width="1.5"/>
+  <path d="m270 462 29-136-29-15-29 15 29 136Z" fill="url(#south)" stroke="#d5ac5c" stroke-width="1.5"/>
+  <path d="m270 185 11 111-11 14-11-14 11-111Z" fill="#fff0bd" fill-opacity=".68"/>
+  <path d="m270 439-11-111 11-14 11 14-11 111Z" fill="#422c15" fill-opacity=".68"/>
+  <path d="m238 300-17 12 17 12 17-12-17-12Zm64 0 17 12-17 12-17-12 17-12Z" fill="#987036" stroke="#d3ae67" stroke-width="1.2"/>
+  <path d="m238 306-12 6 12 6 17-6-17-6Zm64 0 12 6-12 6-17-6 17-6Z" fill="#e0c27b" fill-opacity=".68"/>
+  <path d="M270 165v131m0 32v131" stroke="#fff4cc" stroke-opacity=".52" stroke-width="1"/>
+</svg>
