@@ -5,7 +5,7 @@ import Container from "../ui/Container";
 
 export default function FeaturedProjects() {
   return (
-    <section className="border-t border-[var(--home-border)] py-14">
+    <section id="featured-projects" className="border-t border-[var(--home-border)] py-14">
       <Container>
         <div className="flex items-baseline justify-between gap-4">
           <h2 className="section-label">Selected projects</h2>
